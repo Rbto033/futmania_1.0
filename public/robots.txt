@@ -1,0 +1,31 @@
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://fut-mania.netlify.app/sitemap.xml
+
+# Permitir todas las páginas de juegos
+Allow: /quiz
+Allow: /guess-player
+Allow: /guess-team
+Allow: /guess-national
+Allow: /guess-stadium
+Allow: /player-comparison
+Allow: /rapid-fire-trivia
+Allow: /guess-player-retro
+Allow: /wordle-player
+Allow: /wordle-team
+
+# Palabras clave importantes para crawlers
+# juegos de fútbol, quiz de fútbol, trivia de fútbol, wordle de fútbol
+# adivinanzas de fútbol, retos de fútbol, football wordle español
+# adivinar jugador, quiz de jugadores leyenda, reconocer futbolistas
+
+# Crawl delay optimizado para mejor indexación
+Crawl-delay: 1
+
+# Permitir acceso a recursos importantes
+Allow: /favicon.ico
+Allow: /favicon.svg
+Allow: /image.png
+Allow: /sitemap.xml
