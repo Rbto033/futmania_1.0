@@ -1,12 +1,11 @@
 import React, { useState, useEffect } from 'react';
-import { Users, Trophy, TrendingUp } from 'lucide-react';
+import { Users, TrendingUp } from 'lucide-react';
 import { jugadoresService } from '../services/database';
 import type { Jugador } from '../lib/supabase';
 import type { Dificultad } from '../services/database';
 import GameHeader from './common/GameHeader';
 import GameResult from './common/GameResult';
 import LoadingSpinner from './common/LoadingSpinner';
-import ErrorMessage from './common/ErrorMessage';
 import { useGameState } from '../hooks/useGameState';
 import { DIFFICULTY_COLORS } from '../utils/constants';
 

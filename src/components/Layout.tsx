@@ -10,18 +10,18 @@ interface LayoutProps {
 
 const Layout: React.FC<LayoutProps> = ({ children }) => {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-green-50 via-emerald-50 to-blue-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 flex flex-col transition-colors duration-300 relative">
+    <div className="min-h-screen bg-gradient-to-br from-green-50 via-emerald-50 to-blue-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 flex flex-col transition-colors duration-200 relative">
       {/* Animated Football Background */}
       <FloatingFootballs />
       
       {/* Enhanced Header */}
-      <nav className="bg-white/80 dark:bg-gray-900/80 backdrop-blur-md shadow-lg border-b border-green-200/50 dark:border-gray-700/50 sticky top-0 z-50 transition-colors duration-300">
+      <nav className="bg-white/80 dark:bg-gray-900/80 backdrop-blur-md shadow-lg border-b border-green-200/50 dark:border-gray-700/50 sticky top-0 z-50 transition-colors duration-200">
         <div className="max-w-7xl mx-auto px-3 sm:px-4 md:px-6 lg:px-8">
           <div className="flex justify-between items-center h-14 sm:h-16 md:h-18">
             {/* Logo */}
             <div className="flex items-center">
-              <Link to="/" className="flex-shrink-0 flex items-center hover:opacity-80 transition-all duration-300 hover:scale-105 group">
-                <div className="p-1.5 sm:p-2 bg-gradient-to-br from-green-500 to-emerald-600 dark:from-green-600 dark:to-emerald-700 rounded-lg sm:rounded-xl group-hover:shadow-lg transition-all duration-300">
+              <Link to="/" className="flex-shrink-0 flex items-center hover:opacity-80 transition-all duration-200 hover:scale-105 group">
+                <div className="p-1.5 sm:p-2 bg-gradient-to-br from-green-500 to-emerald-600 dark:from-green-600 dark:to-emerald-700 rounded-lg sm:rounded-xl group-hover:shadow-lg transition-all duration-200">
                   <Trophy className="h-4 w-4 sm:h-5 sm:w-5 md:h-6 md:w-6 text-white" />
                 </div>
                 <span className="ml-2 sm:ml-3 text-lg sm:text-xl md:text-2xl font-bold bg-gradient-to-r from-gray-900 to-gray-700 dark:from-white dark:to-gray-300 bg-clip-text text-transparent">
@@ -41,7 +41,7 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
       </main>
 
       {/* Enhanced Footer */}
-      <footer className="bg-white/80 dark:bg-gray-900/80 backdrop-blur-md border-t border-green-200/50 dark:border-gray-700/50 mt-auto transition-colors duration-300 relative z-10">
+      <footer className="bg-white/80 dark:bg-gray-900/80 backdrop-blur-md border-t border-green-200/50 dark:border-gray-700/50 mt-auto transition-colors duration-200 relative z-10">
         <div className="max-w-7xl mx-auto px-3 sm:px-4 md:px-6 lg:px-8 py-6 sm:py-8">
           {/* Main Footer Content */}
           <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-6">

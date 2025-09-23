@@ -2,13 +2,13 @@ import React from 'react';
 
 const FloatingFootballs: React.FC = () => {
   // Generate random footballs with different sizes, positions, and animation durations
-  const footballs = Array.from({ length: 8 }, (_, i) => ({
+  const footballs = Array.from({ length: 5 }, (_, i) => ({
     id: i,
-    size: Math.random() * 30 + 20, // 20-50px
+    size: Math.random() * 20 + 15, // 15-35px
     left: Math.random() * 100, // 0-100%
-    animationDuration: Math.random() * 20 + 15, // 15-35s
+    animationDuration: Math.random() * 15 + 20, // 20-35s
     animationDelay: Math.random() * 10, // 0-10s
-    opacity: Math.random() * 0.3 + 0.1, // 0.1-0.4
+    opacity: Math.random() * 0.2 + 0.05, // 0.05-0.25
   }));
 
   return (

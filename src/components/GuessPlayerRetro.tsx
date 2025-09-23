@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { User, Eye, Trophy, RotateCcw, CheckCircle, XCircle, Loader, Clock, History } from 'lucide-react';
+import { User, Eye, CheckCircle, XCircle, History } from 'lucide-react';
 import { jugadoresRetroService, getTimeLimit, formatTime } from '../services/database';
 import { localStorageService } from '../services/localStorage';
 import type { JugadorRetro } from '../lib/supabase';

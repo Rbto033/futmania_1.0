@@ -9,7 +9,6 @@ export interface GameState {
   timeMode: ModoTiempo;
   score: number;
   currentQuestion: number;
-  timeLeft: number;
   gameEnded: boolean;
   canPlay: boolean;
   timeUntilReset: number;
@@ -22,7 +21,6 @@ export const useGameState = (gameType: string) => {
     timeMode: 'sin_limite',
     score: 0,
     currentQuestion: 0,
-    timeLeft: 0,
     gameEnded: false,
     canPlay: true,
     timeUntilReset: 0,
@@ -50,7 +48,6 @@ export const useGameState = (gameType: string) => {
       timeMode: 'sin_limite',
       score: 0,
       currentQuestion: 0,
-      timeLeft: 0,
       gameEnded: false,
       canPlay: true,
       timeUntilReset: 0,

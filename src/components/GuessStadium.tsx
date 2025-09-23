@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { MapPin, Trophy, RotateCcw, CheckCircle, XCircle, Loader, Clock } from 'lucide-react';
+import { MapPin, CheckCircle, XCircle } from 'lucide-react';
 import { estadiosService, getTimeLimit, formatTime } from '../services/database';
-import { localStorageService } from '../services/localStorage';
 import type { Estadio } from '../lib/supabase';
 import type { Dificultad, ModoTiempo } from '../services/database';
 import GameModeSelector from './GameModeSelector';

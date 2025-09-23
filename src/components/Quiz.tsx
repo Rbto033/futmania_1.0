@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { Trophy, Clock, CheckCircle, XCircle, AlertTriangle } from 'lucide-react';
+import { CheckCircle, XCircle, AlertTriangle } from 'lucide-react';
 import { quizService } from '../services/database';
-import { localStorageService } from '../services/localStorage';
 import type { QuizPregunta } from '../lib/supabase';
 import type { Dificultad, ModoTiempo } from '../services/database';
 import GameModeSelector from './GameModeSelector';
@@ -35,6 +34,7 @@ const Quiz: React.FC = () => {
   const startGame = async (selectedDifficulty: Dificultad, selectedTimeMode: ModoTiempo) => {
     try {
       setLoading(true);
+      setError(null);
       updateGameState({ 
         difficulty: selectedDifficulty, 
         timeMode: selectedTimeMode 

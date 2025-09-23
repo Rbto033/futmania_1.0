@@ -1,12 +1,11 @@
 import React, { useState, useEffect } from 'react';
-import { Zap, Trophy, Target } from 'lucide-react';
+import { Zap, Target } from 'lucide-react';
 import { quizService } from '../services/database';
 import type { QuizPregunta } from '../lib/supabase';
 import type { Dificultad } from '../services/database';
 import GameHeader from './common/GameHeader';
 import GameResult from './common/GameResult';
 import LoadingSpinner from './common/LoadingSpinner';
-import ErrorMessage from './common/ErrorMessage';
 import { useGameState } from '../hooks/useGameState';
 import { useTimer } from '../hooks/useTimer';
 import { formatTimeUntilReset } from '../utils/gameHelpers';

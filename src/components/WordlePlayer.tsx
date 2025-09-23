@@ -1,11 +1,10 @@
 import React, { useState, useEffect } from 'react';
-import { User, Trophy, RotateCcw, CheckCircle, XCircle, Lightbulb } from 'lucide-react';
+import { User, Lightbulb } from 'lucide-react';
 import { localStorageService } from '../services/localStorage';
 import { wordleJugadoresService, type WordleJugador, type WordleDificultad } from '../services/wordleService';
 import GameHeader from './common/GameHeader';
 import GameResult from './common/GameResult';
 import LoadingSpinner from './common/LoadingSpinner';
-import ErrorMessage from './common/ErrorMessage';
 import { useGameState } from '../hooks/useGameState';
 import { formatTimeUntilReset } from '../utils/gameHelpers';
 

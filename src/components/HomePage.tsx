@@ -178,7 +178,7 @@ const HomePage: React.FC = () => {
           <h1 className="text-2xl sm:text-4xl md:text-6xl lg:text-7xl font-bold text-gray-900 dark:text-white leading-tight transition-colors duration-300">
             Bienvenido a
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-green-600 to-emerald-600 dark:from-green-400 dark:to-emerald-400 block mt-1 sm:mt-2">
-              FutbolMania
+              FutMania
             </span>
           </h1>
           <div className="absolute -top-1 -right-1 sm:-top-2 sm:-right-2 md:-top-8 md:-right-8">
