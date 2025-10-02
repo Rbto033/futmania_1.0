@@ -17,6 +17,7 @@ import TermsOfService from './components/TermsOfService';
 import ContactPage from './components/ContactPage';
 import AboutPage from './components/AboutPage';
 import Layout from './components/Layout';
+import ImageUploadManager from './components/ImageUploadManager';
 
 function App() {
   return (
@@ -39,6 +40,7 @@ function App() {
             <Route path="/terms" element={<TermsOfService />} />
             <Route path="/contact" element={<ContactPage />} />
             <Route path="/about" element={<AboutPage />} />
+            <Route path="/admin/images" element={<ImageUploadManager />} />
           </Routes>
         </Layout>
       </Router>
