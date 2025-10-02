@@ -85,6 +85,12 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
                     Contacto
                   </Link>
                 </li>
+                <li>
+                  <Link to="/admin/images" className="text-gray-600 dark:text-gray-400 hover:text-green-600 dark:hover:text-green-400 transition-colors inline-flex items-center">
+                    <FileText className="h-3 w-3 mr-1" />
+                    Gestor de Imágenes
+                  </Link>
+                </li>
               </ul>
             </div>
 
