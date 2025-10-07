@@ -23,130 +23,47 @@ async function handleDatabaseCall<T>(
   }
 }
 
-// Selecciones (National Teams) Service
-export const seleccionesService = {
-  async getAll(): Promise<Seleccion[]> {
-    return handleDatabaseCall(
-      () => supabase.from('selecciones').select('*').order('nombre')
-    );
-  },
+// Generic service factory to reduce code duplication
+function createDatabaseService<T>(tableName: string) {
+  return {
+    async getAll(): Promise<T[]> {
+      return handleDatabaseCall(
+        () => supabase.from(tableName).select('*').order('nombre')
+      );
+    },
 
-  async getByDifficulty(dificultad: Dificultad): Promise<Seleccion[]> {
-    return handleDatabaseCall(
-      () => supabase.from('selecciones').select('*').eq('dificultad', dificultad).order('nombre')
-    );
-  },
+    async getByDifficulty(dificultad: Dificultad): Promise<T[]> {
+      return handleDatabaseCall(
+        () => supabase.from(tableName).select('*').eq('dificultad', dificultad).order('nombre')
+      );
+    },
 
-  async getById(id: string): Promise<Seleccion | null> {
-    try {
-      const { data, error } = await supabase.from('selecciones').select('*').eq('id', id).single();
-      if (error) return null;
-      return data;
-    } catch {
-      return null;
+    async getById(id: string): Promise<T | null> {
+      try {
+        const { data, error } = await supabase.from(tableName).select('*').eq('id', id).maybeSingle();
+        if (error) return null;
+        return data;
+      } catch {
+        return null;
+      }
     }
-  }
-};
+  };
+}
+
+// Selecciones (National Teams) Service
+export const seleccionesService = createDatabaseService<Seleccion>('selecciones');
 
 // Jugadores (Players) Service
-export const jugadoresService = {
-  async getAll(): Promise<Jugador[]> {
-    return handleDatabaseCall(
-      () => supabase.from('jugadores').select('*').order('nombre')
-    );
-  },
-
-  async getByDifficulty(dificultad: Dificultad): Promise<Jugador[]> {
-    return handleDatabaseCall(
-      () => supabase.from('jugadores').select('*').eq('dificultad', dificultad).order('nombre')
-    );
-  },
-
-  async getById(id: string): Promise<Jugador | null> {
-    try {
-      const { data, error } = await supabase.from('jugadores').select('*').eq('id', id).single();
-      if (error) return null;
-      return data;
-    } catch {
-      return null;
-    }
-  }
-};
+export const jugadoresService = createDatabaseService<Jugador>('jugadores');
 
 // Jugadores Retro Service
-export const jugadoresRetroService = {
-  async getAll(): Promise<JugadorRetro[]> {
-    return handleDatabaseCall(
-      () => supabase.from('jugadores_retro').select('*').order('nombre')
-    );
-  },
-
-  async getByDifficulty(dificultad: Dificultad): Promise<JugadorRetro[]> {
-    return handleDatabaseCall(
-      () => supabase.from('jugadores_retro').select('*').eq('dificultad', dificultad).order('nombre')
-    );
-  },
-
-  async getById(id: string): Promise<JugadorRetro | null> {
-    try {
-      const { data, error } = await supabase.from('jugadores_retro').select('*').eq('id', id).single();
-      if (error) return null;
-      return data;
-    } catch {
-      return null;
-    }
-  }
-};
+export const jugadoresRetroService = createDatabaseService<JugadorRetro>('jugadores_retro');
 
 // Equipos (Teams) Service
-export const equiposService = {
-  async getAll(): Promise<Equipo[]> {
-    return handleDatabaseCall(
-      () => supabase.from('equipos').select('*').order('nombre')
-    );
-  },
-
-  async getByDifficulty(dificultad: Dificultad): Promise<Equipo[]> {
-    return handleDatabaseCall(
-      () => supabase.from('equipos').select('*').eq('dificultad', dificultad).order('nombre')
-    );
-  },
-
-  async getById(id: string): Promise<Equipo | null> {
-    try {
-      const { data, error } = await supabase.from('equipos').select('*').eq('id', id).single();
-      if (error) return null;
-      return data;
-    } catch {
-      return null;
-    }
-  }
-};
+export const equiposService = createDatabaseService<Equipo>('equipos');
 
 // Estadios (Stadiums) Service
-export const estadiosService = {
-  async getAll(): Promise<Estadio[]> {
-    return handleDatabaseCall(
-      () => supabase.from('estadios').select('*').order('nombre')
-    );
-  },
-
-  async getByDifficulty(dificultad: Dificultad): Promise<Estadio[]> {
-    return handleDatabaseCall(
-      () => supabase.from('estadios').select('*').eq('dificultad', dificultad).order('nombre')
-    );
-  },
-
-  async getById(id: string): Promise<Estadio | null> {
-    try {
-      const { data, error } = await supabase.from('estadios').select('*').eq('id', id).single();
-      if (error) return null;
-      return data;
-    } catch {
-      return null;
-    }
-  }
-};
+export const estadiosService = createDatabaseService<Estadio>('estadios');
 
 // Quiz Questions Service
 export const quizService = {

@@ -38,84 +38,61 @@ async function handleWordleCall<T>(
   }
 }
 
+// Generic helper to get random item from array
+function getRandomItem<T>(items: T[]): T | null {
+  if (items.length === 0) return null;
+  return items[Math.floor(Math.random() * items.length)];
+}
+
+// Generic Wordle service factory
+function createWordleService<T>(tableName: string, orderColumn: string) {
+  return {
+    async getAll(): Promise<T[]> {
+      return handleWordleCall(
+        () => supabase.from(tableName).select('*').order(orderColumn)
+      );
+    },
+
+    async getByDifficulty(dificultad: WordleDificultad): Promise<T[]> {
+      return handleWordleCall(
+        () => supabase.from(tableName).select('*').eq('dificultad', dificultad).order(orderColumn)
+      );
+    },
+
+    async getRandomByDifficulty(dificultad: WordleDificultad): Promise<T | null> {
+      try {
+        const items = await this.getByDifficulty(dificultad);
+        return getRandomItem(items);
+      } catch (err) {
+        console.warn(`Error getting random item from ${tableName}:`, err);
+        return null;
+      }
+    },
+
+    async getRandom(): Promise<T | null> {
+      try {
+        const allItems = await this.getAll();
+        return getRandomItem(allItems);
+      } catch (err) {
+        console.warn(`Error getting random item from ${tableName}:`, err);
+        return null;
+      }
+    }
+  };
+}
+
 // Wordle Jugadores Service
 export const wordleJugadoresService = {
-  async getAll(): Promise<WordleJugador[]> {
-    return handleWordleCall(
-      () => supabase.from('wordle_jugadores').select('*').order('jugador_nombre')
-    );
-  },
-
-  async getByDifficulty(dificultad: WordleDificultad): Promise<WordleJugador[]> {
-    return handleWordleCall(
-      () => supabase.from('wordle_jugadores').select('*').eq('dificultad', dificultad).order('jugador_nombre')
-    );
-  },
-
-  async getRandomByDifficulty(dificultad: WordleDificultad): Promise<WordleJugador | null> {
-    try {
-      const players = await this.getByDifficulty(dificultad);
-      if (players.length === 0) return null;
-      
-      const randomIndex = Math.floor(Math.random() * players.length);
-      return players[randomIndex];
-    } catch (err) {
-      console.warn('Error getting random player:', err);
-      return null;
-    }
-  },
-
+  ...createWordleService<WordleJugador>('wordle_jugadores', 'jugador_nombre'),
   async getRandomPlayer(): Promise<WordleJugador | null> {
-    try {
-      const allPlayers = await this.getAll();
-      if (allPlayers.length === 0) return null;
-      
-      const randomIndex = Math.floor(Math.random() * allPlayers.length);
-      return allPlayers[randomIndex];
-    } catch (err) {
-      console.warn('Error getting random player:', err);
-      return null;
-    }
+    return this.getRandom();
   }
 };
 
 // Wordle Equipos Service
 export const wordleEquiposService = {
-  async getAll(): Promise<WordleEquipo[]> {
-    return handleWordleCall(
-      () => supabase.from('wordle_equipos').select('*').order('equipo_nombre')
-    );
-  },
-
-  async getByDifficulty(dificultad: WordleDificultad): Promise<WordleEquipo[]> {
-    return handleWordleCall(
-      () => supabase.from('wordle_equipos').select('*').eq('dificultad', dificultad).order('equipo_nombre')
-    );
-  },
-
-  async getRandomByDifficulty(dificultad: WordleDificultad): Promise<WordleEquipo | null> {
-    try {
-      const teams = await this.getByDifficulty(dificultad);
-      if (teams.length === 0) return null;
-      
-      const randomIndex = Math.floor(Math.random() * teams.length);
-      return teams[randomIndex];
-    } catch (err) {
-      console.warn('Error getting random team:', err);
-      return null;
-    }
-  },
-
+  ...createWordleService<WordleEquipo>('wordle_equipos', 'equipo_nombre'),
   async getRandomTeam(): Promise<WordleEquipo | null> {
-    try {
-      const allTeams = await this.getAll();
-      if (allTeams.length === 0) return null;
-      
-      const randomIndex = Math.floor(Math.random() * allTeams.length);
-      return allTeams[randomIndex];
-    } catch (err) {
-      console.warn('Error getting random team:', err);
-      return null;
-    }
+    return this.getRandom();
   }
 };
