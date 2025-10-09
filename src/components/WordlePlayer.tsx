@@ -7,6 +7,8 @@ import GameResult from './common/GameResult';
 import LoadingSpinner from './common/LoadingSpinner';
 import { useGameState } from '../hooks/useGameState';
 import { formatTimeUntilReset } from '../utils/gameHelpers';
+import { dailyGameService } from '../services/dailyGameService';
+import { supabase } from '../lib/supabase';
 
 const WordlePlayer: React.FC = () => {
   const { gameState, updateGameState, resetGame, finishGame, checkDailyAttempt } = useGameState('wordle-player');
@@ -33,33 +35,46 @@ const WordlePlayer: React.FC = () => {
   const startGame = async () => {
     setLoading(true);
     setError(null);
-    
-    // Scroll to top when starting the game
+
     window.scrollTo(0, 0);
-    
+
     try {
-      // Get random player from Supabase
-      const randomPlayer = await wordleJugadoresService.getRandomPlayer();
-      
-      if (!randomPlayer) {
+      const dailyGame = await dailyGameService.ensureDailyGame(
+        'wordle-player',
+        'wordle_jugadores',
+        'wordle_jugador'
+      );
+
+      if (!dailyGame) {
+        setError('No se pudo cargar el desafío diario.');
+        setLoading(false);
+        return;
+      }
+
+      const { data: player } = await supabase
+        .from('wordle_jugadores')
+        .select('*')
+        .eq('id', dailyGame.entity_id)
+        .maybeSingle();
+
+      if (!player) {
         setError('No hay jugadores disponibles.');
         setLoading(false);
         return;
       }
-      
-      setCurrentPlayer(randomPlayer);
-      updateGameState({ 
+
+      setCurrentPlayer(player);
+      updateGameState({
         gameMode: 'playing',
-        difficulty: randomPlayer.dificultad as any
+        difficulty: player.dificultad as any
       });
-      
-      // Reset game state
+
       setGuesses([]);
       setCurrentGuess('');
       setGameWon(false);
       setGameLost(false);
       setShowHint(false);
-      
+
     } catch (err) {
       console.error('Error starting Wordle Player game:', err);
       setError('Error al cargar el juego. Por favor, intenta de nuevo.');

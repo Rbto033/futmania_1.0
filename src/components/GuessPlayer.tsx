@@ -12,6 +12,7 @@ import { useGameState } from '../hooks/useGameState';
 import { useTimer } from '../hooks/useTimer';
 import { calculatePoints, checkAnswer } from '../utils/gameHelpers';
 import { GAME_CONSTANTS } from '../utils/constants';
+import { dailyGameService } from '../services/dailyGameService';
 
 const GuessPlayer: React.FC = () => {
   const { gameState, updateGameState, resetGame, finishGame, checkDailyAttempt } = useGameState('guess-player');
@@ -37,48 +38,44 @@ const GuessPlayer: React.FC = () => {
     try {
       setLoading(true);
       setError(null);
-      
-      updateGameState({ 
-        difficulty: selectedDifficulty, 
-        timeMode: selectedTimeMode 
+
+      updateGameState({
+        difficulty: selectedDifficulty,
+        timeMode: selectedTimeMode
       });
-      
-      const data = await jugadoresService.getByDifficulty(selectedDifficulty);
-      
-      if (!data || data.length === 0) {
-        setError('No hay jugadores disponibles para esta dificultad.');
-        return;
-      }
-      
-      const shuffled = [...data].sort(() => Math.random() - 0.5);
-      const gameLimit = selectedTimeMode === 'sin_limite' ? Math.min(shuffled.length, 10) : 5;
-      const selectedPlayers = shuffled.slice(0, gameLimit);
-      
-      const validPlayers = selectedPlayers.filter(player => 
-        player?.nombre && 
-        player?.respuestas_correctas?.length > 0 &&
-        player?.pistas?.length > 0
+
+      const dailyGame = await dailyGameService.ensureDailyGame(
+        'guess-player',
+        'jugadores',
+        'jugador'
       );
-      
-      if (validPlayers.length === 0) {
-        setError('No hay jugadores válidos disponibles para esta dificultad.');
+
+      if (!dailyGame) {
+        setError('No se pudo cargar el desafío diario. Intenta de nuevo.');
         return;
       }
-      
-      setPlayers(validPlayers);
-      
+
+      const player = await jugadoresService.getById(dailyGame.entity_id);
+
+      if (!player || !player.nombre || !player.respuestas_correctas?.length || !player.pistas?.length) {
+        setError('No se pudo cargar el jugador del día.');
+        return;
+      }
+
+      setPlayers([player]);
+
       const timeLimit = getTimeLimit(selectedTimeMode);
       resetTimer(timeLimit);
-      
+
       setVisibleHints(1);
       setGuess('');
       setShowResult(false);
       setIsCorrect(false);
-      
-      updateGameState({ gameMode: 'playing' });
+
+      updateGameState({ gameMode: 'playing', difficulty: dailyGame.difficulty as Dificultad });
     } catch (err) {
-      console.error('Error loading players:', err);
-      setError('Error al cargar los jugadores. Por favor, intenta de nuevo.');
+      console.error('Error loading player:', err);
+      setError('Error al cargar el desafío. Por favor, intenta de nuevo.');
     } finally {
       setLoading(false);
     }
@@ -152,8 +149,8 @@ const GuessPlayer: React.FC = () => {
         difficulty={gameState.difficulty}
         wasSuccessful={wasSuccessful}
         onReset={resetGame}
-        successMessage="🎉 ¡Bien hecho! Conseguiste puntos. ¡Vuelve mañana para un nuevo desafío!"
-        failureMessage="💡 Una respuesta incorrecta termina el juego. ¡Inténtalo de nuevo mañana!"
+        successMessage={`🎉 ¡Correcto! Has adivinado el jugador del día. Vuelve mañana a las 00:00 para un nuevo desafío.`}
+        failureMessage={`❌ No lograste adivinarlo. El próximo desafío estará disponible en ${dailyGameService.formatTimeUntilMidnight()}.`}
       />
     );
   }
@@ -172,8 +169,8 @@ const GuessPlayer: React.FC = () => {
     <div className="max-w-4xl mx-auto px-4">
       <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-lg overflow-hidden transition-colors duration-300">
         <GameHeader
-          title="Adivina el Jugador"
-          subtitle={`Jugador ${gameState.currentQuestion + 1} de ${players.length} • ${gameState.difficulty.toUpperCase()}`}
+          title="🎯 Adivina el Jugador Diario"
+          subtitle={`Desafío del ${dailyGameService.getUserLocalDate()} • ${gameState.difficulty.toUpperCase()}`}
           score={gameState.score}
           timeLeft={timeLeft}
           timeMode={gameState.timeMode}
